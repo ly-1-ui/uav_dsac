@@ -1,0 +1,35 @@
+{
+  "checkpoint": "/home/cly/uav_dsac/runs/csac_C/masac_best.pt",
+  "checkpoint_training_step": 1965000,
+  "runs": 1000,
+  "max_steps": 1000,
+  "seed": 420,
+  "speed_min": 0.0,
+  "speed_max": 15.0,
+  "vy_min": 0.0,
+  "vy_max": 0.0,
+  "crb_scale": 1e-15,
+  "fixed_uav_initial_state": [
+    500.0,
+    2600.0,
+    200.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    80.0,
+    0.0,
+    0.0
+  ],
+  "fixed_target_initial_position": [
+    500.0,
+    3000.0,
+    100.0
+  ]
+}

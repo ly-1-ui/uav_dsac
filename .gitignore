@@ -1,0 +1,30 @@
+# Checkpoints, models and replay buffers
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.pkl
+*.pickle
+*.npy
+*.npz
+# Runtime output and local files
+*.log
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.env
+.env.*
+venv/
+.venv/
+.DS_Store
+# Only curated figures, metrics and experiment metadata are versioned
+runs/**
+!runs/**/
+!runs/**/*.png
+!runs/**/*.pdf
+!runs/**/*.svg
+!runs/**/*.csv
+!runs/**/*.json
+!runs/**/*.tex

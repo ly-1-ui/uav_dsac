@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1040" viewBox="0 0 1800 1040" role="img" aria-labelledby="title desc">
+  <title id="title">MASAC Centralized Reward and Cost Critic</title>
+  <desc id="desc">The current MASAC algorithm trains separate centralized reward and cost twin critics from joint replay, uses target critics for Bellman targets, softly updates both targets, and combines reward, entropy, and Lagrangian cost for delayed actor updates.</desc>
+
+  <defs>
+    <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d49a0b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4d86c6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b9b6b"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d95c59"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#697386"/>
+    </marker>
+
+    <style>
+      .title { font-family: "DejaVu Sans"; font-size: 32px; font-weight: 700; fill: #202936; letter-spacing: 0; }
+      .panel-title { font-family: "DejaVu Sans"; font-size: 22px; font-weight: 700; fill: #303846; letter-spacing: 0; }
+      .node-title { font-family: "DejaVu Sans"; font-size: 18px; font-weight: 700; fill: #303846; letter-spacing: 0; }
+      .body { font-family: "DejaVu Sans"; font-size: 15px; fill: #475467; letter-spacing: 0; }
+      .formula { font-family: "DejaVu Serif"; font-size: 15px; font-style: italic; fill: #344054; letter-spacing: 0; }
+      .label { font-family: "DejaVu Sans"; font-size: 13px; fill: #667085; letter-spacing: 0; }
+
+      .replay { fill: #fff2bd; stroke: #d5a124; stroke-width: 2; }
+      .policy { fill: #fff1f0; stroke: #e77c78; stroke-width: 2; }
+      .reward-panel { fill: #eef6ff; stroke: #70a5d8; stroke-width: 2; }
+      .cost-panel { fill: #edf8ef; stroke: #65a67b; stroke-width: 2; }
+      .reward-node { fill: #ffffff; stroke: #6697c8; stroke-width: 1.7; }
+      .reward-target { fill: #f7fbff; stroke: #83a9ce; stroke-width: 1.7; }
+      .cost-node { fill: #ffffff; stroke: #65a67b; stroke-width: 1.7; }
+      .cost-target { fill: #f7fcf8; stroke: #83b894; stroke-width: 1.7; }
+      .loss { fill: #fff4dc; stroke: #dda63e; stroke-width: 1.7; }
+      .actor { fill: #fff1f0; stroke: #e77c78; stroke-width: 2; }
+      .lagrange { fill: #f4f5f7; stroke: #8c95a3; stroke-width: 2; }
+
+      .gold { fill: none; stroke: #d49a0b; stroke-width: 2.8; marker-end: url(#arrow-gold); }
+      .blue { fill: none; stroke: #4d86c6; stroke-width: 2.6; marker-end: url(#arrow-blue); }
+      .green { fill: none; stroke: #4b9b6b; stroke-width: 2.6; marker-end: url(#arrow-green); }
+      .red { fill: none; stroke: #d95c59; stroke-width: 2.8; marker-end: url(#arrow-red); }
+      .gray { fill: none; stroke: #697386; stroke-width: 2.5; marker-end: url(#arrow-gray); }
+      .dashed-blue { fill: none; stroke: #4d86c6; stroke-width: 2.4; stroke-dasharray: 9 7; marker-end: url(#arrow-blue); }
+      .dashed-green { fill: none; stroke: #4b9b6b; stroke-width: 2.4; stroke-dasharray: 9 7; marker-end: url(#arrow-green); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1040" fill="#ffffff"/>
+  <text x="900" y="50" text-anchor="middle" class="title">MASAC Centralized Reward-Cost Critic</text>
+
+  <!-- Shared training sources -->
+  <rect x="170" y="92" width="550" height="100" rx="11" class="replay"/>
+  <text x="445" y="128" text-anchor="middle" class="node-title">Joint Replay Mini-batch</text>
+  <text x="445" y="158" text-anchor="middle" class="body">state, joint action, reward, cost, next state, done</text>
+
+  <rect x="1080" y="92" width="550" height="100" rx="11" class="policy"/>
+  <text x="1355" y="128" text-anchor="middle" class="node-title">Next Joint Action</text>
+  <text x="1355" y="158" text-anchor="middle" class="body">UAV policy + rotatable-antenna policy</text>
+
+  <!-- Reward critic branch -->
+  <rect x="90" y="248" width="760" height="500" rx="17" class="reward-panel"/>
+  <text x="470" y="288" text-anchor="middle" class="panel-title">Reward Twin-Q Critic</text>
+
+  <rect x="135" y="330" width="300" height="112" rx="8" class="reward-node"/>
+  <text x="285" y="369" text-anchor="middle" class="node-title">Online Q<tspan baseline-shift="sub" font-size="13">r1</tspan>, Q<tspan baseline-shift="sub" font-size="13">r2</tspan></text>
+  <text x="285" y="400" text-anchor="middle" class="body">Evaluate current joint action</text>
+
+  <rect x="505" y="330" width="300" height="112" rx="8" class="reward-target"/>
+  <text x="655" y="369" text-anchor="middle" class="node-title">Target Q<tspan baseline-shift="sub" font-size="13">r1</tspan><tspan baseline-shift="super" font-size="12">-</tspan>, Q<tspan baseline-shift="sub" font-size="13">r2</tspan><tspan baseline-shift="super" font-size="12">-</tspan></text>
+  <text x="655" y="400" text-anchor="middle" class="body">Evaluate next joint action</text>
+
+  <rect x="505" y="495" width="300" height="108" rx="8" class="reward-target"/>
+  <text x="655" y="530" text-anchor="middle" class="node-title">Soft Reward Target</text>
+  <text x="655" y="561" text-anchor="middle" class="formula">reward + discounted min Q<tspan baseline-shift="super" font-size="11">-</tspan></text>
+  <text x="655" y="585" text-anchor="middle" class="body">minus both policy entropies</text>
+
+  <rect x="135" y="495" width="300" height="108" rx="8" class="loss"/>
+  <text x="285" y="532" text-anchor="middle" class="node-title">Reward Critic Update</text>
+  <text x="285" y="568" text-anchor="middle" class="body">Twin mean-squared Bellman loss</text>
+
+  <path d="M 655 442 L 655 495" class="blue"/>
+  <path d="M 505 549 L 435 549" class="blue"/>
+  <path d="M 285 442 L 285 495" class="blue"/>
+  <path d="M 285 603 L 285 650 L 655 650 L 655 442" class="dashed-blue"/>
+  <text x="470" y="640" text-anchor="middle" class="label">soft update</text>
+
+  <!-- Cost critic branch -->
+  <rect x="950" y="248" width="760" height="500" rx="17" class="cost-panel"/>
+  <text x="1330" y="288" text-anchor="middle" class="panel-title">Cost Twin-Q Critic</text>
+
+  <rect x="995" y="330" width="300" height="112" rx="8" class="cost-node"/>
+  <text x="1145" y="369" text-anchor="middle" class="node-title">Online Q<tspan baseline-shift="sub" font-size="13">c1</tspan>, Q<tspan baseline-shift="sub" font-size="13">c2</tspan></text>
+  <text x="1145" y="400" text-anchor="middle" class="body">Evaluate current joint action</text>
+
+  <rect x="1365" y="330" width="300" height="112" rx="8" class="cost-target"/>
+  <text x="1515" y="369" text-anchor="middle" class="node-title">Target Q<tspan baseline-shift="sub" font-size="13">c1</tspan><tspan baseline-shift="super" font-size="12">-</tspan>, Q<tspan baseline-shift="sub" font-size="13">c2</tspan><tspan baseline-shift="super" font-size="12">-</tspan></text>
+  <text x="1515" y="400" text-anchor="middle" class="body">Evaluate next joint action</text>
+
+  <rect x="1365" y="495" width="300" height="108" rx="8" class="cost-target"/>
+  <text x="1515" y="530" text-anchor="middle" class="node-title">Conservative Cost Target</text>
+  <text x="1515" y="565" text-anchor="middle" class="formula">cost + discounted max Q<tspan baseline-shift="super" font-size="11">-</tspan></text>
+
+  <rect x="995" y="495" width="300" height="108" rx="8" class="loss"/>
+  <text x="1145" y="532" text-anchor="middle" class="node-title">Cost Critic Update</text>
+  <text x="1145" y="568" text-anchor="middle" class="body">Twin mean-squared Bellman loss</text>
+
+  <path d="M 1515 442 L 1515 495" class="green"/>
+  <path d="M 1365 549 L 1295 549" class="green"/>
+  <path d="M 1145 442 L 1145 495" class="green"/>
+  <path d="M 1145 603 L 1145 650 L 1515 650 L 1515 442" class="dashed-green"/>
+  <text x="1330" y="640" text-anchor="middle" class="label">soft update</text>
+
+  <!-- Inputs enter each branch on clean, mirrored lanes. -->
+  <path d="M 355 192 L 355 218 L 285 218 L 285 330" class="gold"/>
+  <path d="M 535 192 L 535 218 L 655 218 L 655 330" class="gold"/>
+  <path d="M 355 218 L 1145 218 L 1145 330" class="gold"/>
+  <path d="M 535 218 L 1515 218 L 1515 330" class="gold"/>
+  <text x="875" y="211" text-anchor="middle" class="label">sampled transition</text>
+
+  <path d="M 1355 192 L 1355 226 L 785 226 L 785 330" class="red"/>
+  <path d="M 1355 226 L 1645 226 L 1645 330" class="red"/>
+  <text x="1355" y="219" text-anchor="middle" class="label">next action and entropy</text>
+
+  <!-- Constrained actor objective -->
+  <rect x="265" y="815" width="810" height="128" rx="13" class="actor"/>
+  <text x="670" y="852" text-anchor="middle" class="panel-title">Delayed Constrained Actor Update</text>
+  <text x="670" y="887" text-anchor="middle" class="formula">entropy - min Reward Q + lambda x max Cost Q</text>
+  <text x="670" y="917" text-anchor="middle" class="body">Applied independently to the UAV and antenna policies</text>
+
+  <rect x="1200" y="815" width="335" height="128" rx="13" class="lagrange"/>
+  <text x="1367" y="852" text-anchor="middle" class="panel-title">Lagrange Update</text>
+  <text x="1367" y="887" text-anchor="middle" class="body">Observed cost vs. cost limit</text>
+  <text x="1367" y="917" text-anchor="middle" class="body">Adaptive multiplier lambda</text>
+
+  <path d="M 285 748 L 285 780 L 525 780 L 525 815" class="blue"/>
+  <text x="395" y="771" text-anchor="middle" class="label">min Reward Q</text>
+  <path d="M 1145 748 L 1145 780 L 815 780 L 815 815" class="green"/>
+  <text x="1010" y="771" text-anchor="middle" class="label">max Cost Q</text>
+  <path d="M 1367 815 L 1367 780 L 985 780 L 985 815" class="gray"/>
+  <text x="1180" y="771" text-anchor="middle" class="label">lambda</text>
+  <path d="M 720 142 L 900 142 L 900 970 L 1367 970 L 1367 943" class="gray"/>
+  <text x="1100" y="987" text-anchor="middle" class="label">batch mean cost</text>
+</svg>

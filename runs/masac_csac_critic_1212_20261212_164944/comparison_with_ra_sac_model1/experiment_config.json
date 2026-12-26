@@ -1,0 +1,48 @@
+{
+  "dsac_checkpoint": "/home/cly/uav_dsac/runs/masac_csac_critic_1212_20261212_164944/masac_best.pt",
+  "dsac_checkpoint_sha256": "4984f11340617a72638b43406d9b4c6e47a17b0d1bef878fd88b78317c4c530f",
+  "ra_checkpoint": "/home/cly/uav_ra_sac/SAC_model1/actor_best.pth",
+  "ra_checkpoint_sha256": "6bb1f53a7626e3d8b69da0e99ca2cb8aab4fc9382918ee208aec3b7958a314d4",
+  "speeds_mps": [
+    5.0,
+    10.0,
+    15.0
+  ],
+  "velocity_rule": "target_vx=-speed, target_vy=0",
+  "key_state_speed_mps": 10.0,
+  "max_steps": 500,
+  "seed": 0,
+  "evaluation_mode": "deterministic",
+  "initial_uav_state": [
+    500.0,
+    2600.0,
+    200.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    80.0,
+    0.0,
+    0.0
+  ],
+  "initial_target_position": [
+    500.0,
+    3000.0,
+    100.0
+  ],
+  "terminal_center": [
+    0.0,
+    2600.0,
+    200.0
+  ],
+  "convergence_evaluation_interval_steps": 200,
+  "ra_convergence_directory": "/home/cly/uav_ra_sac/sac_model_ra",
+  "convergence_note": "The convergence x-axis is the recorded validation number. DSAC and sac_model_ra each contain 10000 validation points. Trajectory and key-state figures still use SAC_model1/actor_best.pth. Raw episode reward/cost come from each project's own environment.",
+  "crb_definition": "Physical angle CRB used by uav_ra_sac Figure 3"
+}

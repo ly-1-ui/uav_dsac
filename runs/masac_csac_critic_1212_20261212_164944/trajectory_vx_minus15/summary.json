@@ -1,0 +1,59 @@
+{
+  "schema_version": 4,
+  "checkpoint": "/home/cly/uav_dsac/runs/masac_csac_critic_1212_20261212_164944/masac_best.pt",
+  "checkpoint_training_step": 1750000,
+  "scenario_source": "standard initial state",
+  "initial_state": {
+    "uav_position_m": [
+      500.0,
+      2600.0,
+      200.0
+    ],
+    "initial_energy": 80.0,
+    "target_position_m": [
+      500.0,
+      3000.0,
+      100.0
+    ],
+    "target_velocity_mps": [
+      -15.0,
+      0.0
+    ]
+  },
+  "antenna_mode": "learned",
+  "outcome": {
+    "termination_reason": "arrival",
+    "arrival": true,
+    "constraint_feasible": true,
+    "steps": 94,
+    "simulation_time_s": 94.0
+  },
+  "performance": {
+    "task_return": 34577.72192522863,
+    "scaled_task_return": 345.7772192522863,
+    "cost_return": 0.0,
+    "scaled_cost_return": 0.0,
+    "cost_components": {
+      "safety": 0.0,
+      "communication": 0.0,
+      "antenna": 0.0,
+      "energy": 0.0
+    },
+    "sensing_total": 4655.653587454114,
+    "remaining_energy": 8.437690781457242,
+    "final_terminal_distance_m": 15.958287779908654,
+    "final_target_distance_m": 992.1847968383968
+  },
+  "trajectory": {
+    "path_length_m": 1926.3966512233,
+    "minimum_altitude_m": 100.47243358431918,
+    "maximum_altitude_m": 218.54870186368362,
+    "maximum_speed_mps": 33.00054915375238
+  },
+  "violations": {
+    "communication_violation": 0,
+    "soft_altitude_violation": 0,
+    "hard_y_violation": 0,
+    "hard_z_violation": 0
+  }
+}

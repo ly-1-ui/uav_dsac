@@ -1,0 +1,2 @@
+﻿Algorithm,Trials,Average CRB (rad^2),Distance (m),Tracking Distance (m),Reward,Cost,Commun. Con.,Altitude Con.,Energy per Meter,Total Energy Used,Path Length (m),Sensing Total,Beam Error (deg),Arrival Rate,Feasible Rate
+Single-actor constrained SAC,1000,7.91e-06 +/- 6.65e-06,17.18 +/- 2.38,135.57 +/- 40.27,53440.07 +/- 10387.12,4.01 +/- 19.20,0.00 +/- 0.00,0.10 +/- 0.34,4.38e-02 +/- 6.76e-03,75.01 +/- 2.02,1750.77 +/- 253.72,7629.17 +/- 1500.01,42.48 +/- 11.67,0.982,0.878

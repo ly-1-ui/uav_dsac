@@ -1,0 +1,61 @@
+{
+  "dsac_checkpoint": "/home/cly/uav_dsac/runs/masac_csac_critic_1212_20261212_164944/masac_best.pt",
+  "dsac_checkpoint_sha256": "4984f11340617a72638b43406d9b4c6e47a17b0d1bef878fd88b78317c4c530f",
+  "ra_checkpoint": "/home/cly/uav_ra_sac/SAC_model1/actor_best.pth",
+  "ra_checkpoint_sha256": "6bb1f53a7626e3d8b69da0e99ca2cb8aab4fc9382918ee208aec3b7958a314d4",
+  "speeds_mps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "target_velocity_rule": "vx=-speed, vy=0",
+  "max_steps": 500,
+  "seed": 0,
+  "evaluation_mode": "deterministic",
+  "crb_proxy_definition": "distance_to_target**4 / gaussian_beam_gain * 1e-15; arithmetic mean over executed post-action samples; reset-only step zero excluded",
+  "crb_proxy_scale": 1e-15,
+  "beam_gain_min": 0.01,
+  "beam_width_deg": 30.0,
+  "crb_metric_note": "This is the same scaled proxy used by monte_carlo_masac.py; it is not the physical angle CRB and is therefore not labeled rad^2.",
+  "initial_uav_state": [
+    500.0,
+    2600.0,
+    200.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    80.0,
+    0.0,
+    0.0
+  ],
+  "initial_target_position": [
+    500.0,
+    3000.0,
+    100.0
+  ],
+  "terminal_center": [
+    0.0,
+    2600.0,
+    200.0
+  ]
+}

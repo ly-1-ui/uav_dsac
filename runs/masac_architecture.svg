@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Heterogeneous Cooperative MASAC Architecture</title>
+  <desc id="desc">UAV and rotatable-antenna actors are arranged side by side, the centralized twin-Q critic occupies a separate row, and the joint interaction and replay flow is shown below without an enclosing frame.</desc>
+
+  <defs>
+    <marker id="arrow-gold" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d49a0b"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d95c59"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b9b6b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4d86c6"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#697386"/>
+    </marker>
+
+    <style>
+      .title { font-family: "DejaVu Sans"; font-size: 32px; font-weight: 700; fill: #202936; letter-spacing: 0; }
+      .panel-title { font-family: "DejaVu Sans"; font-size: 22px; font-weight: 700; fill: #303846; letter-spacing: 0; }
+      .node-title { font-family: "DejaVu Sans"; font-size: 18px; font-weight: 700; fill: #303846; letter-spacing: 0; }
+      .body { font-family: "DejaVu Sans"; font-size: 15px; fill: #475467; letter-spacing: 0; }
+      .label { font-family: "DejaVu Sans"; font-size: 13px; fill: #667085; letter-spacing: 0; }
+
+      .actor-panel { fill: #fff1f0; stroke: #e77c78; stroke-width: 2; }
+      .critic-panel { fill: #eef6ff; stroke: #70a5d8; stroke-width: 2; }
+      .actor-node { fill: #ffffff; stroke: #d98b87; stroke-width: 1.7; }
+      .critic-node { fill: #ffffff; stroke: #6697c8; stroke-width: 1.7; }
+      .target-node { fill: #f7fbff; stroke: #83a9ce; stroke-width: 1.7; }
+      .update-node { fill: #fff4dc; stroke: #dda63e; stroke-width: 1.7; }
+      .joint-node { fill: #fff7e8; stroke: #dc9f39; stroke-width: 2; }
+      .environment-node { fill: #eef0f2; stroke: #707986; stroke-width: 2; }
+      .reward-node { fill: #edf8ef; stroke: #65a67b; stroke-width: 2; }
+      .replay-node { fill: #fff2bd; stroke: #d5a124; stroke-width: 2; }
+
+      .gold { fill: none; stroke: #d49a0b; stroke-width: 2.8; marker-end: url(#arrow-gold); }
+      .red { fill: none; stroke: #d95c59; stroke-width: 2.8; marker-end: url(#arrow-red); }
+      .red-dashed { fill: none; stroke: #d95c59; stroke-width: 2.5; stroke-dasharray: 9 7; marker-end: url(#arrow-red); }
+      .green { fill: none; stroke: #4b9b6b; stroke-width: 2.8; marker-end: url(#arrow-green); }
+      .blue { fill: none; stroke: #4d86c6; stroke-width: 2.5; marker-end: url(#arrow-blue); }
+      .gray { fill: none; stroke: #697386; stroke-width: 2.6; marker-end: url(#arrow-gray); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1080" fill="#ffffff"/>
+  <text x="900" y="50" text-anchor="middle" class="title">Heterogeneous Cooperative MASAC Architecture</text>
+
+  <!-- First row: parallel actors -->
+  <rect x="160" y="90" width="620" height="260" rx="16" class="actor-panel"/>
+  <text x="470" y="130" text-anchor="middle" class="panel-title">UAV Actor</text>
+  <rect x="205" y="158" width="530" height="88" rx="8" class="actor-node"/>
+  <text x="470" y="193" text-anchor="middle" class="node-title">Stochastic Policy</text>
+  <text x="470" y="220" text-anchor="middle" class="body">Flight-control action</text>
+  <rect x="205" y="270" width="530" height="52" rx="8" class="update-node"/>
+  <text x="470" y="303" text-anchor="middle" class="node-title">Actor and Entropy Update</text>
+
+  <rect x="1020" y="90" width="620" height="260" rx="16" class="actor-panel"/>
+  <text x="1330" y="130" text-anchor="middle" class="panel-title">Rotatable-Antenna Actor</text>
+  <rect x="1065" y="158" width="530" height="88" rx="8" class="actor-node"/>
+  <text x="1330" y="193" text-anchor="middle" class="node-title">Stochastic Policy</text>
+  <text x="1330" y="220" text-anchor="middle" class="body">Beam-direction action</text>
+  <rect x="1065" y="270" width="530" height="52" rx="8" class="update-node"/>
+  <text x="1330" y="303" text-anchor="middle" class="node-title">Actor and Entropy Update</text>
+
+  <!-- Second row: standalone critic -->
+  <rect x="520" y="405" width="760" height="220" rx="16" class="critic-panel"/>
+  <text x="900" y="445" text-anchor="middle" class="panel-title">Centralized Twin-Q Critic</text>
+  <rect x="565" y="474" width="305" height="108" rx="8" class="critic-node"/>
+  <text x="717" y="516" text-anchor="middle" class="node-title">Online Twin-Q</text>
+  <text x="717" y="546" text-anchor="middle" class="body">Joint state-action value</text>
+  <rect x="930" y="474" width="305" height="108" rx="8" class="target-node"/>
+  <text x="1082" y="516" text-anchor="middle" class="node-title">Target Twin-Q</text>
+  <text x="1082" y="546" text-anchor="middle" class="body">Stable target estimate</text>
+  <path d="M 870 528 L 930 528" class="blue"/>
+  <text x="900" y="514" text-anchor="middle" class="label">soft update</text>
+
+  <!-- Symmetric policy-gradient paths -->
+  <path d="M 650 405 L 650 376 L 470 376 L 470 322" class="red-dashed"/>
+  <text x="550" y="368" text-anchor="middle" class="label">policy gradient</text>
+  <path d="M 1150 405 L 1150 376 L 1330 376 L 1330 322" class="red-dashed"/>
+  <text x="1250" y="368" text-anchor="middle" class="label">policy gradient</text>
+
+  <!-- Third row: interaction modules, without an enclosing frame -->
+  <rect x="745" y="680" width="310" height="74" rx="9" class="joint-node"/>
+  <text x="900" y="710" text-anchor="middle" class="node-title">Joint Action</text>
+  <text x="900" y="736" text-anchor="middle" class="body">Flight + antenna control</text>
+
+  <rect x="745" y="800" width="310" height="84" rx="10" class="environment-node"/>
+  <text x="900" y="832" text-anchor="middle" class="node-title">UAV-RA Environment</text>
+  <text x="900" y="860" text-anchor="middle" class="body">Flight, sensing and communication</text>
+
+  <rect x="300" y="956" width="360" height="78" rx="9" class="reward-node"/>
+  <text x="480" y="987" text-anchor="middle" class="node-title">Team Reward</text>
+  <text x="480" y="1015" text-anchor="middle" class="body">Task reward - weighted cost</text>
+
+  <rect x="1140" y="956" width="360" height="78" rx="9" class="replay-node"/>
+  <text x="1320" y="987" text-anchor="middle" class="node-title">Joint Experience Replay</text>
+  <text x="1320" y="1015" text-anchor="middle" class="body">Shared team transitions</text>
+
+  <!-- Actor actions converge on the joint action without crossing the critic. -->
+  <path d="M 470 350 L 470 654 L 745 654 L 745 717" class="red"/>
+  <path d="M 1330 350 L 1330 654 L 1055 654 L 1055 717" class="red"/>
+  <path d="M 900 754 L 900 800" class="red"/>
+
+  <!-- Observation paths use mirrored outer lanes. -->
+  <path d="M 745 842 L 110 842 L 110 202 L 205 202" class="gold"/>
+  <path d="M 1055 842 L 1690 842 L 1690 202 L 1595 202" class="gold"/>
+  <text x="128" y="827" class="label">shared observation</text>
+  <text x="1672" y="827" text-anchor="end" class="label">shared observation</text>
+
+  <!-- Environment outputs split cleanly toward reward and replay. -->
+  <path d="M 840 884 L 840 922 L 480 922 L 480 956" class="green"/>
+  <text x="660" y="912" text-anchor="middle" class="label">reward and cost</text>
+  <path d="M 960 884 L 960 922 L 1320 922 L 1320 956" class="gray"/>
+  <text x="1140" y="912" text-anchor="middle" class="label">transition</text>
+  <path d="M 660 995 L 1140 995" class="green"/>
+  <text x="900" y="983" text-anchor="middle" class="label">team reward</text>
+
+  <!-- Replay samples return to the critic via a dedicated right-side lane. -->
+  <path d="M 1500 995 L 1570 995 L 1570 528 L 1280 528" class="gold"/>
+  <text x="1588" y="760" class="label">mini-batch</text>
+</svg>
