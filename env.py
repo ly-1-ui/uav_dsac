@@ -44,7 +44,7 @@ import copy  # 深拷贝，用于对象复制
 #         # if self.vx > 0:
 #         #     self.vx = 0
 #         # elif self.vx < self.vx_min:
-#         #     self.vx = self.vx_min  
+#         #     self.vx = self.vx_min
 #         # # 更新x位置
 #         # self.position[0] += self.vx * dt
 
@@ -65,7 +65,7 @@ import copy  # 深拷贝，用于对象复制
 
 #         self.vx = -8
 #         self.vy = 0
-        
+
 #         self.position[0] += self.vx * dt
 #         self.position[1] += self.vy * dt
 
@@ -118,17 +118,17 @@ import copy  # 深拷贝，用于对象复制
 class Target(object):
     def __init__(self, position):
         # 1. 忠实记录外部传入的坐标，绝不强制覆写
-        self.position = copy.deepcopy(position)  
-        self.init_position = copy.deepcopy(position)  
-        
+        self.position = copy.deepcopy(position)
+        self.init_position = copy.deepcopy(position)
+
         # 2. 统一初始化直线运动的速度
-        self.vx = -10.0  
-        self.vy = 0.0  
-        
+        self.vx = -10.0
+        self.vy = 0.0
+
         # 3. 保留归一化需要的物理极限（供神经网络观测空间使用）
-        self.vx_min, self.vx_max = -20.0, 0.0  
-        self.vy_min, self.vy_max = -10.0, 10.0  
-        
+        self.vx_min, self.vx_max = -20.0, 0.0
+        self.vy_min, self.vy_max = -10.0, 10.0
+
         self.vx_scale = self.vx_max - self.vx_min
         self.vy_scale = self.vy_max - self.vy_min
 
@@ -142,13 +142,13 @@ class Target(object):
     def step_velocity(self, vx, vy, dt=1.):
         self.vx = vx
         self.vy = vy
-        
+
         # 仅对横向速度作合理的物理限制
         if self.vx > 0:
             self.vx = 0.0
         elif self.vx < self.vx_min:
-            self.vx = self.vx_min  
-            
+            self.vx = self.vx_min
+
         self.position[0] += self.vx * dt
         self.position[1] += self.vy * dt
 
@@ -557,7 +557,7 @@ class Environment(object):
         # if self.uav.energy <= 0:
         #     self.uav.energy = 0.  # 能量清零
         #     done = 1  #  episode结束
-        #     reward_tmp = 0 
+        #     reward_tmp = 0
         #     dis_cost = dis * 5  # 坠毁重罚
         #     arrive_flag = 0
 
@@ -566,12 +566,12 @@ class Environment(object):
         #     arrive_flag = 1
         #     done = 1  # 到达立刻结束回合
         #     dis_cost = 0
-            
+
         #     # 巨额通关奖励 + 剩余电量折算奖金+ 累计感知奖励
         #     # 剩余能量越多，奖励越大
-        #     energy_bonus = self.uav.energy * 20.0  
+        #     energy_bonus = self.uav.energy * 20.0
         #     reward_tmp = 1000.0 + energy_bonus + self.uav.sensing_total*5
-            
+
         # # 3. 还在飞行途中
         # else:
         #     arrive_flag = 0
@@ -622,7 +622,7 @@ class Environment(object):
         # else:
         #     cost_tmp = 0.
         #     reward_tmp = dt * 0.1 # 安全范围内给个极小奖励
-            
+
         # self.rewards_step['r_phi'] = reward_tmp
         # self.rewards_step['c_phi'] = cost_tmp
         # reward += reward_tmp

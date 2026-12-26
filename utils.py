@@ -103,7 +103,7 @@ def u_saturation(control):
 
     #----------新增动作维度第五维------1
     control_max =[26, 0.7, 0.7, 0.05, 0.01]  # tau_max = 0.01
-    control_min =[6, -0.7, -0.7, -0.05, -0.01] 
+    control_min =[6, -0.7, -0.7, -0.05, -0.01]
     for i in range(5):
         if control[i] > control_max[i]:
             control[i] = control_max[i]
@@ -113,7 +113,7 @@ def u_saturation(control):
 
 
 
-  
+
     return control
 
 
@@ -123,7 +123,7 @@ def uavfun(x, t, u, target_position, bs_position):
     position = x[0:3]  # 不包括3
     target_dist = dist(position, target_position)
     bs_dist = dist(position, bs_position)
-    
+
 
     # 控制量饱和处理
     control = u_saturation(u)
@@ -214,7 +214,7 @@ def uavfun(x, t, u, target_position, bs_position):
     # # 4. [MODIFIED] 修改 ISAC 速率公式（融入阵列增益）
     # rate1 = log2(1 + (gain_c * lambda1) / bs_dist ** 2)
     # rate2 = log2(1 + (gain_s * lambda2) / target_dist ** 4)
-    
+
     # # 自适应求解时间分配因子 rho (pho)
     # if rate1 > 8:
     #     pho = (rate1 - 8) / (rate1 + rate2)
@@ -229,7 +229,7 @@ def uavfun(x, t, u, target_position, bs_position):
     # === 修改为 (降低阈值) ===
     # rate1 = log2(1 + (gain_c * lambda1) / bs_dist ** 2)
     # rate2 = log2(1 + (gain_s * lambda2) / target_dist ** 4)
-    
+
     # # 将原本死板的 8.0 阈值降低到 2.0（或更低），让 rho 能够大于 0
     # if rate1 > 0.5:
     #     pho = (rate1 - 0.5) / (rate1 + rate2)
@@ -281,11 +281,11 @@ def uavint(state, target_position, control, dt):
 
     t = np.linspace(0, dt, 10)
     # y = odeint(uavfun, np.append(state, [0, 0, 0, 0]), t, args=(control, target_position, bs_position))
-    
+
     #-----------state 扩展到 16 维，附带 4 个累加器 = 20 维---1
     y = odeint(uavfun, np.append(state,[0, 0, 0, 0]), t, args=(control, target_position, bs_position))
     #----------------1
-    
-    
+
+
     tmp = y[-1]
     return tmp[0:-4], tmp[-1], tmp[-2], tmp[-3], tmp[-4]

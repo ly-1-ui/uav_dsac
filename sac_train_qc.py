@@ -80,10 +80,10 @@ uav_init_state = np.array([500., 2600., 200., 0., 0., 0., 0., 0., 0., 0., 0., 0.
 
 
 # uav_target_position = np.array([0., 2600., 200.])  # 无人机目标终点位置
-uav_target_position = np.array([0., 2600., 200.]) 
+uav_target_position = np.array([0., 2600., 200.])
 # target_position_0 = np.array([250., 3000., 0.])  # 备用目标位置
 # target_position_1 = np.array([500., 3000., 100.])  # 目标初始位置
-target_position_1 = np.array([500., 3000., 100.])  
+target_position_1 = np.array([500., 3000., 100.])
 
 target_velocity = 0.  # 目标速度
 target_model = 0  # 目标模型
